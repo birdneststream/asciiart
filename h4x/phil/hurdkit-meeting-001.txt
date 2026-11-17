@@ -1,0 +1,122 @@
+========================================================================
+ HURDKIT DEVELOPERS MEETING -- MINUTES
+ First (Inaugural) Meeting
+========================================================================
+ Chair:       chzz
+ Scribe:      hgc
+ Date/Time:   Monday, 12:33 AM Eastern (as declared by Chair)
+              Log timestamps: 05:39 - 05:52
+------------------------------------------------------------------------
+ 1. ATTENDANCE
+------------------------------------------------------------------------
+ Present:
+   chzz       (Chair)
+   hgc        (Scribe)
+   birdnest   (Member)
+ Opening wellness check: attendees asked to confirm they were NOT
+ experiencing psychosis. hgc confirmed not experiencing psychosis.
+ No other confirmations received (1 of 3 confirmed).
+------------------------------------------------------------------------
+ 2. AGENDA
+------------------------------------------------------------------------
+ As published by the Chair:
+   1. jewbird's assault
+   2. hurdkit progress
+   3. psychosis suggestions
+   4. coffee and donuts
+ Amendments adopted:
+   - Item 1 STRUCK on motion of hgc (assault matters out of scope;
+     "this is not a safe space"). Motion carried.
+   - Item 5 ADDED (hgc): mandatory preference poll, A vs T.
+   - Item 6 ADDED (hgc): reimbursement request (rolling papers).
+------------------------------------------------------------------------
+ 3. PROCEEDINGS
+------------------------------------------------------------------------
+ 3.1 Channel safety complaint (pre-agenda)
+   birdnest raised concerns about trolling, unbanned bad actors, and
+   slur use by a moderator; requested bans. Scribe recorded the future
+   action "make this channel a safe space", then clarified that action
+   items are meant to go in a note document, not to be executed
+   ("hurd style future items"). No enforcement action taken.
+ 3.2 hurdkit progress (Item 2)
+   - chzz: AI is writing virtio drivers for GNU Hurd (virtio-disk
+     specifically cited) that "the Hurd people are too slow to write".
+   - Chair to push finished virtio-disk code and casually mention it
+     on #hurd.
+   - Go toolchain already supports targeting Hurd.
+   - Channel topic updated to include https://github.com/hurdkit/
+ 3.3 CVE (birdnest)
+   - Patch reportedly already in place; delivery expected to be quick.
+   - No firm ETA ("i dono when tbh").
+ 3.4 GitHub presence and identity infrastructure
+   - hgc currently banned from GitHub; will register a new account.
+   - Motion (chzz): acquire fake identification for GitHub accounts.
+     RESOLVED: unnecessary -- GitHub accepts any random email. The
+     Foundation so advised.
+   - New account name approved unanimously: Paul "Tupac Shakur"
+     Perfect (suggestion of the Chair, amended by hgc).
+   - chzz to register a hurdkit domain to enable hurdkit email
+     addresses.
+ 3.5 Mandatory poll (Item 5)
+   - One vote per member; A or T only (A = Ass, T = Tits); choosing
+     both not permitted.
+   - Quorum required; enforced after initial non-participation.
+   - Results in Section 5.
+ 3.6 Reimbursement (Item 6)
+   - hgc requested reimbursement for 2 rolling papers ("it's a long
+     one") to be used while signing up for the company GitHub account,
+     on grounds it is a company resource.
+   - DECISION (chzz): APPROVED -- free lifetime supply of rolling
+     papers.
+   - Precedent noted by birdnest: hurdkit already sponsors his
+     post-AI-use relaxation. No objection raised.
+ 3.7 Items not reached
+   - Item 3 (psychosis suggestions): limited to the opening wellness
+     check; no suggestions taken.
+   - Item 4 (coffee and donuts): not discussed.
+   - birdnest declared all agenda items closed.
+------------------------------------------------------------------------
+ 4. ACTION ITEMS
+------------------------------------------------------------------------
+ [ ] chzz      Take weekly shower; then check AI for finished
+               virtio-disk driver, push code, casually mention it on
+               #hurd
+ [ ] chzz      Register hurdkit domain; set up hurdkit emails
+ [ ] hgc       Register GitHub account "Paul 'Tupac Shakur' Perfect"
+ [ ] birdnest  Deliver CVE (ETA open; patch already in place)
+ [ ] Treasury  Provision hgc's lifetime supply of rolling papers
+ [ ] NOTES ONLY: make this channel a safe space (hurd-style future
+               item; recorded, not to be executed)
+------------------------------------------------------------------------
+ 5. MANDATORY POLL RESULTS (AGENDA ITEM 5)
+------------------------------------------------------------------------
+ Question:   preference poll, Ass vs. Tits (A = Ass, T = Tits;
+             one selection per member)
+ Quorum:     met
+ Turnout:    3 of 3 members voting; 0 abstentions; 0 spoiled ballots
+ Option   Votes   Voters (in order cast)      Result
+ ------------------------------------------------------
+ A        3       hgc, chzz, birdnest*        WINNER
+ T        0       --                          --
+ * birdnest's vote cast after quorum reminder and one procedural
+   clarification (eligibility of members without specific anatomy
+   or preference; ruled in scope -- "they would surely still have a
+   preference between the two").
+ Graph (each '#' = 1/3 of the vote):
+   A  |####################  3 votes (100%)
+   T  |                       0 votes (  0%)
+      +-------------------------------------
+        0    1    2    3
+ RESULT: Option A carries by unanimous vote, 3-0. Motion carried.
+------------------------------------------------------------------------
+ 6. ADJOURNMENT
+------------------------------------------------------------------------
+ Chair departed mid-meeting for weekly shower and virtio-disk
+ inspection. birdnest confirmed closure of all agenda items. hgc had
+ no further items. Meeting adjourned at ~05:52 (log time).
+ Next meeting: not scheduled.
+                                        Respectfully scribed by hgc
+========================================================================
+@endquote
+@quoteend
+@whatever it is
