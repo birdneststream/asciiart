@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>sansSanta</title>
+		<link rel="canonical" href="/h4x/sansSanta/"  />
+		<meta charset="utf-8">
+		<meta name="color-scheme" content="light dark">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style nonce="6f18f524-4000-44c9-a1e4-982ad484480b">
+* { padding: 0; margin: 0; box-sizing: border-box; }
+
+body {
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 16px;
+	text-rendering: optimizespeed;
+	background-color: #f3f6f7;
+	min-height: 100vh;
+}
+
+img,
+svg {
+	vertical-align: middle;
+	z-index: 1;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+	border-radius: 5px;
+}
+
+td img {
+	max-width: 1.5em;
+	max-height: 2em;
+	object-fit: cover;
+}
+
+body,
+a,
+svg,
+.layout.current,
+.layout.current svg,
+.go-up {
+	color: #333;
+	text-decoration: none;
+}
+
+#layout-list, #layout-grid {
+	cursor: pointer;
+}
+
+.wrapper {
+	max-width: 1200px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+header,
+.meta {
+	padding-left: 5%;
+	padding-right: 5%;
+}
+
+td a {
+	color: #006ed3;
+	text-decoration: none;
+}
+
+td a:hover {
+	color: #0095e4;
+}
+
+td a:visited {
+	color: #800080;
+}
+
+td a:visited:hover {
+	color: #b900b9;
+}
+
+th:first-child,
+td:first-child {
+	width: 5%;
+}
+
+th:last-child,
+td:last-child {
+	width: 5%;
+}
+
+.size,
+.timestamp {
+	font-size: 14px;
+}
+
+.grid .size {
+	font-size: 12px;
+	margin-top: .5em;
+	color: #496a84;
+}
+
+header {
+	padding-top: 15px;
+	padding-bottom: 15px;
+	box-shadow: 0px 0px 20px 0px rgb(0 0 0 / 10%);
+}
+
+.breadcrumbs {
+	text-transform: uppercase;
+	font-size: 10px;
+	letter-spacing: 1px;
+	color: #939393;
+	margin-bottom: 5px;
+	padding-left: 3px;
+}
+
+h1 {
+	font-size: 20px;
+	font-family: Poppins, system-ui, sans-serif;
+	font-weight: normal;
+	white-space: nowrap;
+	overflow-x: hidden;
+	text-overflow: ellipsis;
+	color: #c5c5c5;
+}
+
+h1 a,
+th a {
+	color: #000;
+}
+
+h1 a {
+	padding: 0 3px;
+	margin: 0 1px;
+}
+
+h1 a:hover {
+	background: #ffffc4;
+}
+
+h1 a:first-child {
+	margin: 0;
+}
+
+header,
+main {
+	background-color: white;
+}
+
+main {
+	margin: 3em auto 0;
+	border-radius: 5px;
+	box-shadow: 0 2px 5px 1px rgb(0 0 0 / 5%);
+}
+
+.meta {
+	display: flex;
+	gap: 1em;
+	font-size: 14px;
+	border-bottom: 1px solid #e5e9ea;
+	padding-top: 1em;
+	padding-bottom: 1em;
+}
+
+#summary {
+	display: flex;
+	gap: 1em;
+	align-items: center;
+	margin-right: auto;
+}
+
+.filter-container {
+	position: relative;
+	display: inline-block;
+	margin-left: 1em;
+}
+
+#search-icon {
+	color: #777;
+	position: absolute;
+	height: 1em;
+	top: .6em;
+	left: .5em;
+}
+
+#filter {
+	padding: .5em 1em .5em 2.5em;
+	border: none;
+	border: 1px solid #CCC;
+	border-radius: 5px;
+	font-family: inherit;
+	position: relative;
+	z-index: 2;
+	background: none;
+}
+
+.layout,
+.layout svg {
+	color: #9a9a9a;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+tbody tr,
+tbody tr a,
+.entry a {
+	transition: all .15s;
+}
+
+tbody tr:hover,
+.grid .entry a:hover {
+	background-color: #f4f9fd;
+}
+
+th,
+td {
+	text-align: left;
+}
+
+th {
+	position: sticky;
+	top: 0;
+	background: white;
+	white-space: nowrap;
+	z-index: 2;
+	text-transform: uppercase;
+	font-size: 14px;
+	letter-spacing: 1px;
+	padding: .75em 0;
+}
+
+td {
+	white-space: nowrap;
+}
+
+td:nth-child(2) {
+	width: 75%;
+}
+
+td:nth-child(2) a {
+	padding: 1em 0;
+	display: block;
+}
+
+td:nth-child(3),
+th:nth-child(3) {
+	padding: 0 20px 0 20px;
+	min-width: 150px;
+}
+
+td .go-up {
+	text-transform: uppercase;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.name,
+.go-up {
+	word-break: break-all;
+	overflow-wrap: break-word;
+	white-space: pre-wrap;
+}
+
+.listing .icon-tabler {
+	color: #454545;
+}
+
+.listing .icon-tabler-folder-filled {
+	color: #ffb900 !important;
+}
+
+.sizebar {
+	position: relative;
+	padding: 0.25rem 0.5rem;
+	display: flex;
+}
+
+.sizebar-bar {
+	background-color: #dbeeff;
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 0;
+	height: 100%;
+	pointer-events: none;
+}
+
+.sizebar-text {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+	gap: 2px;
+}
+
+.grid .entry {
+	position: relative;
+	width: 100%;
+}
+
+.grid .entry a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 1.5em;
+	height: 100%;
+}
+
+.grid .entry svg {
+	width: 75px;
+	height: 75px;
+}
+
+.grid .entry img {
+	max-height: 200px;
+	object-fit: cover;
+}
+
+.grid .entry .name {
+	margin-top: 1em;
+}
+
+footer {
+	padding: 40px 20px;
+	font-size: 16px;
+	text-align: center;
+	line-height: 2;
+}
+
+.caddy-logo {
+	display: inline-block;
+	height: 2em;
+	margin: -4px auto 0 5px;
+}
+
+@media (max-width: 600px) {
+	.hideable {
+		display: none;
+	}
+
+	td:nth-child(2) {
+		width: auto;
+	}
+
+	th:nth-child(3),
+	td:nth-child(3) {
+		padding-right: 5%;
+		text-align: right;
+	}
+
+	h1 {
+		color: #000;
+	}
+
+	h1 a {
+		margin: 0;
+	}
+
+	#filter {
+		max-width: 100px;
+	}
+
+	.grid .entry {
+		max-width: initial;
+	}
+}
+
+
+@media (prefers-color-scheme: dark) {
+	html {
+		background: black; /* overscroll */
+	}
+
+	body {
+		background: linear-gradient(180deg, rgb(34 50 66) 0%, rgb(26 31 38) 100%);
+		background-attachment: fixed;
+	}
+
+	body,
+	a,
+	svg,
+	.layout.current,
+	.layout.current svg,
+	.go-up {
+		color: #ccc;
+	}
+
+	h1 a,
+	th a {
+		color: white;
+	}
+
+	h1 {
+		color: white;
+	}
+
+	h1 a:hover {
+		background: hsl(213deg 100% 73% / 20%);
+	}
+
+	header,
+	main,
+	.grid .entry {
+		background-color: #101720;
+	}
+
+	tbody tr:hover,
+	.grid .entry a:hover {
+		background-color: #162030;
+		color: #fff;
+	}
+
+	th {
+		background-color: #18212c;
+	}
+
+	td a,
+	.listing .icon-tabler {
+		color: #abc8e3;
+	}
+
+	td a:hover,
+	td a:hover .icon-tabler {
+		color: white;
+	}
+
+	td a:visited {
+		color: #cd53cd;
+	}
+
+	td a:visited:hover {
+		color: #f676f6;
+	}
+
+	#search-icon {
+		color: #7798c4;
+	}
+
+	#filter {
+		color: #ffffff;
+		border: 1px solid #29435c;
+	}
+
+	.meta {
+		border-bottom: 1px solid #222e3b;
+	}
+
+	.sizebar-bar {
+		background-color: #1f3549;
+	}
+
+	.grid .entry a {
+		background-color: #080b0f;
+	}
+
+	#Wordmark path,
+	#R path {
+		fill: #ccc !important;
+	}
+	#R circle {
+		stroke: #ccc !important;
+	}
+}
+
+</style>
+</head>
+<body>
+	<header>
+		<div class="wrapper">
+			<div class="breadcrumbs">Folder Path</div>
+				<h1>
+					<a href="../../">/</a><a href="../">h4x</a>/<a href="">sansSanta</a>/
+				</h1>
+			</div>
+		</header>
+		<div class="wrapper">
+			<main>
+				<div class="meta">
+					<div id="summary">
+						<span class="meta-item">
+							<b>0</b> directories
+						</span>
+						<span class="meta-item">
+							<b>1</b> file
+						</span>
+						<span class="meta-item">
+							<b>7 B</b> total
+						</span>
+					</div>
+					<a id="layout-list" class='layoutcurrent'>
+						<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-layout-list" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+							<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+							<path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/>
+							<path d="M4 14m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/>
+						</svg>
+						List
+					</a>
+					<a id="layout-grid" class='layout'>
+						<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-layout-grid" width="16" height="16" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+							<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+							<path d="M4 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>
+							<path d="M14 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>
+							<path d="M4 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>
+							<path d="M14 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>
+						</svg>
+						Grid
+					</a>
+				</div>
+				<div class='listing'>
+				<table aria-describedby="summary">
+					<thead>
+					<tr>
+						<th></th>
+						<th>
+							<a href="?sort=namedirfirst&order=asc" class="icon sort">
+								<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-caret-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									<path d="M18 14l-6 -6l-6 6h12"/>
+								</svg>
+							</a>
+							<a href="?sort=name&order=asc">
+								Name
+							</a>
+
+							<div class="filter-container">
+								<svg id="search-icon" xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									<path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/>
+									<path d="M21 21l-6 -6"/>
+								</svg>
+								<input type="search" placeholder="Search" id="filter">
+							</div>
+						</th>
+						<th>
+							<a href="?sort=size&order=desc">
+								Size
+								<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-caret-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									<path d="M18 14l-6 -6l-6 6h12"/>
+								</svg>
+							</a>
+						</th>
+						<th class="hideable">
+							<a href="?sort=time&order=asc">
+								Modified
+							</a>
+						</th>
+						<th class="hideable"></th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+						<td></td>
+						<td>
+							<a href="..">
+								<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-corner-left-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+									<path d="M18 18h-6a3 3 0 0 1 -3 -3v-10l-4 4m8 0l-4 -4"/>
+								</svg>
+								<span class="go-up">Up</span>
+							</a>
+						</td>
+						<td></td>
+						<td class="hideable"></td>
+						<td class="hideable"></td>
+					</tr>
+					<tr class="file">
+						<td></td>
+						<td>
+							<a href="./armodlogdec10thu2026at-03:48amCST.txt">
+								
+	<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-file-text" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+		<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+		<path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+		<path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/>
+		<path d="M9 9l1 0"/>
+		<path d="M9 13l6 0"/>
+		<path d="M9 17l6 0"/>
+	</svg>
+								<span class="name">armodlogdec10thu2026at-03:48amCST.txt</span>
+							</a>
+						</td>
+						<td class="size" data-size="7">
+							<div class="sizebar">
+								<div class="sizebar-bar"></div>
+								<div class="sizebar-text">
+									7 B
+								</div>
+							</div>
+						</td>
+						<td class="timestamp hideable">
+							<time datetime="2026-12-10T09:49:19Z">12/10/2026 09:49:19 AM +00:00</time>
+						</td>
+						<td class="hideable"></td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+			</main>
+		</div>
+		<footer>
+			Served with
+			<a rel="noopener noreferrer" href="https://caddyserver.com">
+				<svg class="caddy-logo" viewBox="0 0 603 147" version="1.1" xmlns="http://www.w3.org/2000/svg"
+					xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/"
+					style="fill-rule:evenodd;clip-rule:evenodd;">
+					<g transform="matrix(1,0,0,1,-2109,-214)">
+						<g transform="matrix(1.425249,0,0,1.426471,318.584718,2.205882)">
+							<g id="Caddy-inline-gradient-light" serif:id="Caddy inline gradient light"
+								transform="matrix(1.357373,0,0,1.282277,1067.406733,-23.01164)">
+								<g id="Icon" transform="matrix(0.786336,0,0,0.831674,-2947.913824,-1302.785208)">
+									<g id="World-ring" serif:id="World ring"
+										transform="matrix(-0.191794,-0.715786,0.715786,-0.191794,4329.141165,4673.635953)">
+										<path
+											d="M3884.774,489.675C3891.351,486.051 3899.199,483.321 3915.611,486.637C3924.523,488.438 3933.311,492.354 3939.855,496.371C3948.178,501.481 3956.898,509.424 3962.141,522.185C3969.229,539.435 3967.519,555.618 3962.553,570.425C3957.908,584.276 3950.667,593.213 3941.347,601.174C3937.098,604.804 3932.186,608.271 3925.755,611.14C3926.236,613.866 3925.899,616.755 3924.607,619.41C3921.343,626.113 3913.141,628.942 3906.439,625.678C3903.269,624.134 3900.96,621.491 3899.756,618.42C3899.317,617.301 3899.026,616.126 3898.893,614.927C3894.586,615.247 3888.008,615.288 3879.625,613.17C3870.403,610.841 3863.775,606.675 3859.892,603.965C3857.593,602.361 3854.954,599.979 3854.544,599.61C3849.166,594.755 3840.83,585.463 3837.015,569.227C3836.572,567.34 3835.378,561.377 3835.452,554.692C3835.692,532.728 3846.508,518.676 3850.779,513.654C3850.806,513.622 3851.363,512.592 3852.24,511.176C3852.413,510.897 3852.583,510.628 3852.746,510.373C3851.965,506.515 3852.275,502.402 3853.879,498.524C3858.185,488.12 3870.29,483.102 3880.695,487.408C3882.166,488.016 3883.53,488.781 3884.774,489.675ZM3922.59,604.499C3925.735,603.411 3931.434,601.121 3937.116,597.152C3944.094,592.277 3948.263,586.859 3949.067,585.815C3951.933,582.091 3953.649,578.973 3955.419,574.541C3960.606,561.554 3960.74,543.258 3951.928,527.406C3951.757,527.099 3948.157,519.688 3939.033,510.595C3938.841,510.404 3936.304,507.745 3932.085,504.382C3922.729,496.924 3912.945,494.238 3911.235,493.78C3898.742,490.429 3890.487,492.487 3888.581,493.232C3893.289,498.918 3894.808,506.982 3891.812,514.223C3890.622,517.098 3888.737,520.227 3886.558,522.198C3886.42,524.192 3889.79,540.928 3889.79,540.928L3885.982,556.16C3884.824,554.348 3873.59,528.838 3872.463,526.865C3872.463,526.865 3868.236,526.681 3864.996,525.34C3860.044,523.291 3856.312,519.474 3854.225,514.916C3854.065,515.076 3853.903,515.241 3853.739,515.41C3853.533,515.622 3853.264,515.899 3851.809,518.573C3842.45,535.769 3843.094,555.08 3849.961,570.464C3853.834,579.14 3860.655,588.17 3867.342,593.952C3867.407,594.009 3873.942,600.239 3884.06,604.767C3890.29,607.556 3896.346,608.803 3899.449,609.309C3899.644,608.701 3899.884,608.1 3900.171,607.51C3901.388,605.011 3903.292,603.05 3905.548,601.743L3898.187,589.251C3898.187,589.251 3903.963,590.775 3907.096,586.147L3910.987,599.527C3910.987,599.527 3914.298,599.275 3918.339,601.243C3920.007,602.055 3921.436,603.174 3922.59,604.499ZM3914.498,609.129C3912.122,607.971 3909.215,608.975 3908.057,611.351C3907.447,612.604 3907.447,614.005 3907.923,615.219C3908.348,616.305 3909.158,617.246 3910.279,617.792C3912.656,618.949 3915.563,617.946 3916.721,615.57C3917.878,613.194 3916.875,610.286 3914.498,609.129ZM3869.641,514.118C3870.951,514.66 3872.329,514.837 3873.657,514.698C3876.632,514.386 3879.375,512.514 3880.59,509.579C3882.348,505.331 3880.299,500.388 3876.051,498.63C3871.802,496.871 3866.86,498.921 3865.101,503.169C3863.343,507.417 3865.392,512.36 3869.641,514.118Z"
+											style="fill:url(#_Linear1);" />
+									</g>
+									<g id="Padlock" transform="matrix(3.11426,0,0,3.11426,3937.642935,1734.957188)">
+										<path id="Shackle"
+											d="M9.284,11C9.284,11.709 8.709,12.284 8,12.284C7.291,12.284 6.716,11.709 6.716,11L6.716,7C6.716,4.101 9.101,1.716 12,1.716C14.899,1.716 17.284,4.101 17.284,7L17.284,11C17.284,11.709 16.709,12.284 16,12.284C15.291,12.284 14.716,11.709 14.716,11L14.716,7C14.716,5.51 13.49,4.284 12,4.284C10.51,4.284 9.284,5.51 9.284,7L9.284,11Z"
+											style="fill:rgb(34,182,56);" />
+										<path id="Lock-body" serif:id="Lock body"
+											d="M17.716,19.716L17.716,12.284L6.284,12.284L6.284,17.074C5.546,16.656 4.47,16.398 3.716,16.371L3.716,11.838C3.716,10.667 4.667,9.716 5.838,9.716L18.162,9.716C19.333,9.716 20.284,10.667 20.284,11.838L20.284,20.162C20.284,21.333 19.333,22.284 18.162,22.284L9.937,22.257L9.848,21.664L12.06,19.719C13.136,19.719 15.383,19.716 17.716,19.716Z"
+											style="fill:rgb(34,182,56);" />
+									</g>
+								</g>
+								<g id="Wordmark" transform="matrix(1,0,0,1,-12.550055,-2.547609)">
+									<g id="R" transform="matrix(0.426446,0,0,0.451034,-1192.442464,-709.462197)">
+										<g transform="matrix(1,0,0,1,-0.10786,0.450801)">
+											<g transform="matrix(12.124671,0,0,12.124671,3862.605611,1929.898087)">
+												<path
+													d="M0.061,-0L0.061,-0.7L0.381,-0.7C0.428,-0.7 0.471,-0.69 0.51,-0.669C0.549,-0.648 0.58,-0.62 0.603,-0.583C0.626,-0.547 0.638,-0.504 0.638,-0.456C0.638,-0.411 0.627,-0.371 0.606,-0.335C0.585,-0.3 0.557,-0.271 0.522,-0.249L0.578,-0.154C0.581,-0.149 0.585,-0.146 0.589,-0.143C0.594,-0.14 0.6,-0.139 0.607,-0.139L0.669,-0.139L0.669,-0L0.571,-0C0.541,-0 0.513,-0.007 0.489,-0.022C0.464,-0.036 0.445,-0.055 0.431,-0.078L0.356,-0.211L0.229,-0.211L0.229,-0L0.061,-0ZM0.229,-0.35L0.362,-0.35C0.382,-0.35 0.4,-0.354 0.416,-0.362C0.433,-0.37 0.446,-0.383 0.455,-0.398C0.465,-0.414 0.47,-0.433 0.47,-0.455C0.47,-0.477 0.465,-0.495 0.455,-0.511C0.445,-0.527 0.432,-0.539 0.416,-0.547C0.399,-0.556 0.382,-0.56 0.362,-0.56L0.229,-0.56L0.229,-0.35Z"
+													style="fill:rgb(66,66,66);fill-rule:nonzero;" />
+											</g>
+											<g transform="matrix(12.124671,0,0,12.124671,3870.894845,1929.898087)">
+											</g>
+										</g>
+										<g transform="matrix(1,0,0,1,0.278569,0.101881)">
+											<circle cx="3866.431" cy="1926.141" r="8.923"
+												style="fill:none;stroke:rgb(66,66,66);stroke-width:3.02px;" />
+										</g>
+									</g>
+									<g id="caddy" transform="matrix(1.322706,0,0,2.608475,-899.25927,-791.144639)">
+										<g id="y" transform="matrix(0.50291,0,0,0.281607,905.533186,304.987405)">
+											<path
+												d="M192.152,286.875L202.629,268.64C187.804,270.106 183.397,265.779 180.143,263.391C176.888,261.004 174.362,257.99 172.563,254.347C170.765,250.705 169.866,246.691 169.866,242.305L169.866,208.107L183.21,208.107L183.21,242.213C183.21,245.188 183.896,247.822 185.268,250.116C186.64,252.41 188.465,254.197 190.743,255.475C193.022,256.754 195.501,257.393 198.182,257.393C200.894,257.393 203.393,256.75 205.68,255.463C207.966,254.177 209.799,252.391 211.178,250.105C212.558,247.818 213.248,245.188 213.248,242.213L213.248,208.107L226.545,208.107L226.545,242.305C226.545,246.707 225.378,258.46 218.079,268.64C215.735,271.909 207.835,286.875 207.835,286.875L192.152,286.875Z"
+												style="fill:url(#_Linear2);fill-rule:nonzero;" />
+										</g>
+										<g id="add" transform="matrix(0.525075,0,0,0.281607,801.87138,304.987405)">
+											<g transform="matrix(116.24167,0,0,116.24167,161.845552,267.390029)">
+												<path
+													d="M0.276,0.012C0.227,0.012 0.186,0 0.15,-0.024C0.115,-0.048 0.088,-0.08 0.069,-0.12C0.05,-0.161 0.04,-0.205 0.04,-0.254C0.04,-0.305 0.051,-0.35 0.072,-0.39C0.094,-0.431 0.125,-0.463 0.165,-0.487C0.205,-0.51 0.254,-0.522 0.31,-0.522C0.366,-0.522 0.413,-0.51 0.452,-0.486C0.491,-0.463 0.521,-0.431 0.542,-0.39C0.562,-0.35 0.573,-0.305 0.573,-0.256L0.573,-0L0.458,-0L0.458,-0.095L0.456,-0.095C0.446,-0.076 0.433,-0.058 0.417,-0.042C0.401,-0.026 0.381,-0.013 0.358,-0.003C0.335,0.007 0.307,0.012 0.276,0.012ZM0.307,-0.086C0.337,-0.086 0.363,-0.093 0.386,-0.108C0.408,-0.123 0.426,-0.144 0.438,-0.17C0.45,-0.195 0.456,-0.224 0.456,-0.256C0.456,-0.288 0.45,-0.317 0.438,-0.342C0.426,-0.367 0.409,-0.387 0.387,-0.402C0.365,-0.417 0.338,-0.424 0.308,-0.424C0.276,-0.424 0.249,-0.417 0.226,-0.402C0.204,-0.387 0.186,-0.366 0.174,-0.341C0.162,-0.315 0.156,-0.287 0.156,-0.255C0.156,-0.224 0.162,-0.195 0.174,-0.169C0.186,-0.144 0.203,-0.123 0.226,-0.108C0.248,-0.093 0.275,-0.086 0.307,-0.086Z"
+													style="fill:url(#_Linear3);fill-rule:nonzero;" />
+											</g>
+											<g transform="matrix(116.24167,0,0,116.24167,224.825289,267.390029)">
+												<path
+													d="M0.306,0.012C0.265,0.012 0.229,0.006 0.196,-0.007C0.163,-0.021 0.135,-0.039 0.112,-0.064C0.089,-0.088 0.071,-0.117 0.059,-0.151C0.046,-0.185 0.04,-0.222 0.04,-0.263C0.04,-0.315 0.051,-0.36 0.072,-0.399C0.093,-0.437 0.122,-0.468 0.159,-0.489C0.196,-0.511 0.239,-0.522 0.287,-0.522C0.311,-0.522 0.333,-0.518 0.355,-0.511C0.377,-0.504 0.396,-0.493 0.413,-0.48C0.431,-0.466 0.445,-0.451 0.455,-0.433L0.456,-0.433L0.456,-0.73L0.571,-0.73L0.571,-0.261C0.571,-0.205 0.56,-0.156 0.537,-0.115C0.515,-0.074 0.484,-0.043 0.444,-0.021C0.405,0.001 0.358,0.012 0.306,0.012ZM0.306,-0.086C0.335,-0.086 0.361,-0.093 0.384,-0.107C0.406,-0.122 0.423,-0.141 0.436,-0.167C0.448,-0.192 0.455,-0.221 0.455,-0.255C0.455,-0.288 0.448,-0.317 0.436,-0.343C0.423,-0.368 0.406,-0.388 0.383,-0.402C0.361,-0.417 0.335,-0.424 0.305,-0.424C0.276,-0.424 0.251,-0.417 0.228,-0.402C0.206,-0.387 0.188,-0.368 0.175,-0.342C0.163,-0.317 0.156,-0.288 0.156,-0.255C0.156,-0.222 0.163,-0.193 0.175,-0.167C0.188,-0.142 0.206,-0.122 0.229,-0.107C0.251,-0.093 0.277,-0.086 0.306,-0.086Z"
+													style="fill:url(#_Linear4);fill-rule:nonzero;" />
+											</g>
+											<g transform="matrix(116.24167,0,0,116.24167,287.130824,267.390029)">
+												<path
+													d="M0.306,0.012C0.265,0.012 0.229,0.006 0.196,-0.007C0.163,-0.021 0.135,-0.039 0.112,-0.064C0.089,-0.088 0.071,-0.117 0.059,-0.151C0.046,-0.185 0.04,-0.222 0.04,-0.263C0.04,-0.315 0.051,-0.36 0.072,-0.399C0.093,-0.437 0.122,-0.468 0.159,-0.489C0.196,-0.511 0.239,-0.522 0.287,-0.522C0.311,-0.522 0.333,-0.518 0.355,-0.511C0.377,-0.504 0.396,-0.493 0.413,-0.48C0.431,-0.466 0.445,-0.451 0.455,-0.433L0.456,-0.433L0.456,-0.73L0.571,-0.73L0.571,-0.261C0.571,-0.205 0.56,-0.156 0.537,-0.115C0.515,-0.074 0.484,-0.043 0.444,-0.021C0.405,0.001 0.358,0.012 0.306,0.012ZM0.306,-0.086C0.335,-0.086 0.361,-0.093 0.384,-0.107C0.406,-0.122 0.423,-0.141 0.436,-0.167C0.448,-0.192 0.455,-0.221 0.455,-0.255C0.455,-0.288 0.448,-0.317 0.436,-0.343C0.423,-0.368 0.406,-0.388 0.383,-0.402C0.361,-0.417 0.335,-0.424 0.305,-0.424C0.276,-0.424 0.251,-0.417 0.228,-0.402C0.206,-0.387 0.188,-0.368 0.175,-0.342C0.163,-0.317 0.156,-0.288 0.156,-0.255C0.156,-0.222 0.163,-0.193 0.175,-0.167C0.188,-0.142 0.206,-0.122 0.229,-0.107C0.251,-0.093 0.277,-0.086 0.306,-0.086Z"
+													style="fill:url(#_Linear5);fill-rule:nonzero;" />
+											</g>
+											<g transform="matrix(116.24167,0,0,116.24167,361.060526,267.390029)">
+											</g>
+										</g>
+										<g id="c" transform="matrix(-0.071646,0.31304,-0.583685,-0.038425,1489.763549,-444.051043)">
+											<path
+												d="M2668.105,700.4C2666.794,703.699 2666.122,707.216 2666.122,710.766C2666.122,726.268 2678.707,738.854 2694.21,738.854C2709.712,738.854 2722.297,726.268 2722.297,710.766C2722.297,704.111 2719.934,697.672 2715.63,692.597L2707.634,699.378C2710.333,702.559 2711.572,706.602 2711.814,710.766C2712.197,717.38 2706.605,724.52 2697.27,726.637C2683.899,728.581 2676.606,720.482 2676.606,710.766C2676.606,708.541 2677.027,706.336 2677.848,704.269L2668.105,700.4Z"
+												style="fill:url(#_Linear6);" />
+										</g>
+									</g>
+								</g>
+							</g>
+						</g>
+					</g>
+					<defs>
+						<linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(-163.387216,106.949823,-106.949823,-163.387216,3972.527779,507.578678)">
+							<stop offset="0" style="stop-color:rgb(35,217,59);stop-opacity:1" />
+							<stop offset="0.33" style="stop-color:rgb(119,196,247);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(0,89,209);stop-opacity:1" />
+						</linearGradient>
+						<linearGradient id="_Linear2" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(0,43.911414,-45.84671,0,89.290432,181.761728)">
+							<stop offset="0" style="stop-color:rgb(133,133,133);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(47,47,47);stop-opacity:1" />
+						</linearGradient>
+						<linearGradient id="_Linear3" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(0,0.37776,-0.37776,0,1.041783,-0.73664)">
+							<stop offset="0" style="stop-color:rgb(133,133,133);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(47,47,47);stop-opacity:1" />
+						</linearGradient>
+						<linearGradient id="_Linear4" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(0,0.37776,-0.37776,0,0.499983,-0.73664)">
+							<stop offset="0" style="stop-color:rgb(133,133,133);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(47,47,47);stop-opacity:1" />
+						</linearGradient>
+						<linearGradient id="_Linear5" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(0,0.37776,-0.37776,0,-0.036017,-0.73664)">
+							<stop offset="0" style="stop-color:rgb(133,133,133);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(47,47,47);stop-opacity:1" />
+						</linearGradient>
+						<linearGradient id="_Linear6" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+							gradientTransform="matrix(38.915784,-4.776839,4.776839,38.915784,2630.088142,601.162637)">
+							<stop offset="0" style="stop-color:rgb(133,133,133);stop-opacity:1" />
+							<stop offset="1" style="stop-color:rgb(47,47,47);stop-opacity:1" />
+						</linearGradient>
+					</defs>
+				</svg>
+			</a>
+		</footer>
+
+		<script nonce="6f18f524-4000-44c9-a1e4-982ad484480b">
+			// @license magnet:?xt=urn:btih:8e4f440f4c65981c5bf93c76d35135ba5064d8b7&dn=apache-2.0.txt Apache-2.0
+			const filterEl = document.getElementById('filter');
+			filterEl?.focus({ preventScroll: true });
+
+			function initPage() {
+				// populate and evaluate filter
+				if (!filterEl?.value) {
+					const filterParam = new URL(window.location.href).searchParams.get('filter');
+					if (filterParam) {
+						filterEl.value = filterParam;
+					}
+				}
+				filter();
+
+				// fill in size bars
+				let largest = 0;
+				document.querySelectorAll('.size').forEach(el => {
+					largest = Math.max(largest, Number(el.dataset.size));
+				});
+				document.querySelectorAll('.size').forEach(el => {
+					const size = Number(el.dataset.size);
+					const sizebar = el.querySelector('.sizebar-bar');
+					if (sizebar) {
+						sizebar.style.width = `${size/largest * 100}%`;
+					}
+				});
+			}
+
+			function filter() {
+				if (!filterEl) return;
+				const q = filterEl.value.trim().toLowerCase();
+				document.querySelectorAll('tr.file').forEach(function(el) {
+					if (!q) {
+						el.style.display = '';
+						return;
+					}
+					const nameEl = el.querySelector('.name');
+					const nameVal = nameEl.textContent.trim().toLowerCase();
+					if (nameVal.indexOf(q) !== -1) {
+						el.style.display = '';
+					} else {
+						el.style.display = 'none';
+					}
+				});
+			}
+
+			const filterElem = document.getElementById("filter");
+			if (filterElem) {
+				filterElem.addEventListener("keyup", filter);
+			}
+
+			document.getElementById("layout-list").addEventListener("click", function() {
+				queryParam('layout', '');
+			});
+			document.getElementById("layout-grid").addEventListener("click", function() {
+				queryParam('layout', 'grid');
+			});
+
+			window.addEventListener("load", initPage);
+
+			function queryParam(k, v) {
+				const qs = new URLSearchParams(window.location.search);
+				if (!v) {
+					qs.delete(k);
+				} else {
+					qs.set(k, v);
+				}
+				const qsStr = qs.toString();
+				if (qsStr) {
+					window.location.search = qsStr;
+				} else {
+					window.location = window.location.pathname;
+				}
+			}
+
+			function localizeDatetime(e, index, ar) {
+				if (e.textContent === undefined) {
+					return;
+				}
+				var d = new Date(e.getAttribute('datetime'));
+				if (isNaN(d)) {
+					d = new Date(e.textContent);
+					if (isNaN(d)) {
+						return;
+					}
+				}
+				e.textContent = d.toLocaleString();
+			}
+			var timeList = Array.prototype.slice.call(document.getElementsByTagName("time"));
+			timeList.forEach(localizeDatetime);
+			// @license-end
+		</script>
+	</body>
+</html>
