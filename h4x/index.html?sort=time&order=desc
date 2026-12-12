@@ -7,7 +7,7 @@
 		<meta charset="utf-8">
 		<meta name="color-scheme" content="light dark">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style nonce="cf5c2550-5793-4f9b-b5e2-0eae71d6bf32">
+<style nonce="80a4dd0b-6bbc-4ac3-8204-23739c7062e2">
 * { padding: 0; margin: 0; box-sizing: border-box; }
 
 body {
@@ -580,6 +580,24 @@ footer {
 					<tr class="file">
 						<td></td>
 						<td>
+							<a href="./sansGato/">
+								
+		<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-folder-filled" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+			<path d="M9 3a1 1 0 0 1 .608 .206l.1 .087l2.706 2.707h6.586a3 3 0 0 1 2.995 2.824l.005 .176v8a3 3 0 0 1 -2.824 2.995l-.176 .005h-14a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-11a3 3 0 0 1 2.824 -2.995l.176 -.005h4z" stroke-width="0" fill="currentColor"/>
+		</svg>
+								<span class="name">sansGato/</span>
+							</a>
+						</td>
+						<td>&mdash;</td>
+						<td class="timestamp hideable">
+							<time datetime="2026-12-11T12:10:09Z">12/11/2026 12:10:09 PM +00:00</time>
+						</td>
+						<td class="hideable"></td>
+					</tr>
+					<tr class="file">
+						<td></td>
+						<td>
 							<a href="./sansSanta/">
 								
 		<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-folder-filled" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -592,24 +610,6 @@ footer {
 						<td>&mdash;</td>
 						<td class="timestamp hideable">
 							<time datetime="2026-12-10T09:49:19Z">12/10/2026 09:49:19 AM +00:00</time>
-						</td>
-						<td class="hideable"></td>
-					</tr>
-					<tr class="file">
-						<td></td>
-						<td>
-							<a href="./sansGato/">
-								
-		<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-folder-filled" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-			<path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-			<path d="M9 3a1 1 0 0 1 .608 .206l.1 .087l2.706 2.707h6.586a3 3 0 0 1 2.995 2.824l.005 .176v8a3 3 0 0 1 -2.824 2.995l-.176 .005h-14a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-11a3 3 0 0 1 2.824 -2.995l.176 -.005h4z" stroke-width="0" fill="currentColor"/>
-		</svg>
-								<span class="name">sansGato/</span>
-							</a>
-						</td>
-						<td>&mdash;</td>
-						<td class="timestamp hideable">
-							<time datetime="2026-12-09T12:24:47Z">12/09/2026 12:24:47 PM +00:00</time>
 						</td>
 						<td class="hideable"></td>
 					</tr>
@@ -7350,7 +7350,7 @@ footer {
 			</a>
 		</footer>
 
-		<script nonce="cf5c2550-5793-4f9b-b5e2-0eae71d6bf32">
+		<script nonce="80a4dd0b-6bbc-4ac3-8204-23739c7062e2">
 			// @license magnet:?xt=urn:btih:8e4f440f4c65981c5bf93c76d35135ba5064d8b7&dn=apache-2.0.txt Apache-2.0
 			const filterEl = document.getElementById('filter');
 			filterEl?.focus({ preventScroll: true });
